@@ -1,9 +1,10 @@
 name: Buscar virales
 on:
   schedule:
-    - cron: "30 6 * * *"
+    - cron: "30 5 * * *"
   workflow_dispatch:
 permissions:
+  contents: read
   issues: write
 jobs:
   buscar:
