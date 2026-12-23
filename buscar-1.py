@@ -2,7 +2,7 @@
 # y crea un aviso (Issue) en GitHub con los mas vistos del dia.
 import os, json, datetime, urllib.request, urllib.parse, urllib.error
 
-X_TOKEN = os.environ["X_BEARER_TOKEN"]
+X_TOKEN = os.environ["X_BEARER_TOKEN"].strip().removeprefix("Bearer ").strip()
 GH_TOKEN = os.environ["GITHUB_TOKEN"]
 REPO = os.environ["REPO"]
 
