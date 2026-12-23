@@ -11,7 +11,9 @@ FILTRO = "-is:retweet -is:reply -is:quote -has:links"
 
 # (nombre, consulta, grupo)
 BUSQUEDAS = [
-    ("🇯🇵 Japonés", f"lang:ja {FILTRO}", "historias"),
+    ("🇯🇵 Japonés", f"(私 OR 夫 OR 妻 OR 母 OR 友達 OR 上司) lang:ja {FILTRO}", "historias"),
+    ("🇺🇸 Inglés", f"(my OR me OR husband OR boss OR neighbor) lang:en {FILTRO}", "historias"),
+    ("🇪🇸 Español", f"(mi OR me OR marido OR suegra OR jefe) lang:es {FILTRO}", "historias"),
     ("🇺🇸 Inglés", f"lang:en {FILTRO}", "historias"),
     ("🇪🇸 Español", f"lang:es {FILTRO}", "historias"),
     ("🌍 Viajes y países", "lang:es (países OR paises OR ciudades OR viajar OR viaje "
