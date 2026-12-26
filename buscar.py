@@ -30,6 +30,10 @@ AUDIT_USER = os.environ.get("AUDIT_USER", "").lstrip("@").strip()
 
 FILTRO = "-is:retweet -is:reply -is:quote -has:links"
 
+# Solo mostramos en el radar posts que ya tengan al menos estas visitas
+# (para que no salgan publicaciones diminutas de 3 visitas).
+MIN_VISTAS = 5000
+
 # Palabras clave para detectar formatos repetidos (semaforo de saturacion)
 FORMATOS = {
     "mitos vs realidad": ["mito", "realidad", "myth", "reality"],
@@ -75,7 +79,8 @@ def buscar_virales():
     for nombre, query, _ in BUSQUEDAS:
         params = urllib.parse.urlencode({
             "query": query,
-            "max_results": 30,
+            "max_results": 100,
+            "sort_order": "relevancy",   # trae los más relevantes, no solo los más nuevos
             "tweet.fields": "created_at,public_metrics,lang",
         })
         try:
@@ -95,8 +100,10 @@ def buscar_virales():
                 if any(c.lower() in texto for c in claves):
                     conteo_formato[fmt] += 1
 
-        tweets.sort(key=lambda t: t["_vph"], reverse=True)
-        top = tweets[:8]
+        # nos quedamos solo con los que ya tienen tirón, y ordenamos por vistas/hora
+        grandes = [t for t in tweets if t["_imp"] >= MIN_VISTAS]
+        grandes.sort(key=lambda t: t["_vph"], reverse=True)
+        top = grandes[:8]
 
         lineas = [f"### {nombre}"]
         for tw in top:
@@ -106,7 +113,7 @@ def buscar_virales():
             url = f"https://x.com/i/status/{tw['id']}"
             lineas.append(f"- 🚀 **{vph:,}/h** · {imp:,} vistas · [ver]({url})\n  > {frag}…")
         if len(lineas) == 1:
-            lineas.append("_(sin resultados)_")
+            lineas.append(f"_(ahora mismo no hay nada por encima de {MIN_VISTAS:,} vistas)_")
         bloques.append("\n".join(lineas))
 
     # semaforo
